@@ -1,0 +1,863 @@
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Courier New", monospace;
+    background: #02050a;
+    color: white;
+    overflow: hidden;
+}
+
+
+/* =========================
+   FONDO
+========================= */
+
+.matrix {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        linear-gradient(rgba(0,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,255,.04) 1px, transparent 1px);
+
+    background-size: 40px 40px;
+
+    animation: moverFondo 8s linear infinite;
+}
+
+.matrix::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(0,255,255,.12),
+            transparent 60%
+        );
+}
+
+@keyframes moverFondo {
+
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 40px 40px;
+    }
+
+}
+
+
+/* =========================
+   PANTALLAS
+========================= */
+
+.pantalla {
+    display: none;
+
+    width: 100vw;
+    height: 100vh;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    padding: 30px;
+}
+
+.pantalla.activa {
+    display: flex;
+}
+
+
+/* =========================
+   INICIO
+========================= */
+
+#inicio {
+    text-align: center;
+}
+
+.logo {
+    font-size: clamp(45px, 8vw, 100px);
+
+    letter-spacing: 10px;
+
+    text-shadow:
+        0 0 10px cyan,
+        0 0 30px cyan,
+        0 0 60px cyan;
+}
+
+.logo span {
+    color: white;
+}
+
+.logo strong {
+    color: cyan;
+}
+
+.subtitulo {
+    color: #aaa;
+    letter-spacing: 8px;
+    margin-top: 10px;
+}
+
+.linea {
+    width: 300px;
+    height: 2px;
+
+    background: cyan;
+
+    margin: 30px auto;
+
+    box-shadow: 0 0 20px cyan;
+}
+
+
+/* =========================
+   TERMINAL
+========================= */
+
+.terminal {
+
+    width: min(600px, 90vw);
+
+    text-align: left;
+
+    border: 1px solid rgba(0,255,255,.4);
+
+    padding: 20px;
+
+    background: rgba(0,20,30,.7);
+
+    box-shadow:
+        0 0 20px rgba(0,255,255,.15);
+
+    margin-bottom: 25px;
+}
+
+.terminal p {
+    margin: 8px 0;
+    color: #8ff;
+}
+
+.terminal .danger {
+    color: #ff4040;
+
+    animation: parpadear 1s infinite;
+}
+
+@keyframes parpadear {
+
+    50% {
+        opacity: .4;
+    }
+
+}
+
+
+/* =========================
+   HISTORIA
+========================= */
+
+.historia {
+
+    width: min(650px, 90vw);
+
+    color: #ccc;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+}
+
+.historia b {
+    color: cyan;
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+#nombreJugador {
+
+    width: min(350px, 80vw);
+
+    padding: 15px;
+
+    background: #02070c;
+
+    border: 1px solid cyan;
+
+    color: white;
+
+    text-align: center;
+
+    font-family: inherit;
+
+    outline: none;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 0 15px rgba(0,255,255,.2);
+}
+
+#nombreJugador:focus {
+    box-shadow:
+        0 0 25px rgba(0,255,255,.5);
+}
+
+
+/* =========================
+   BOTONES
+========================= */
+
+.btn-neon {
+
+    padding: 15px 35px;
+
+    background: transparent;
+
+    border: 2px solid cyan;
+
+    color: cyan;
+
+    font-family: inherit;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.btn-neon:hover {
+
+    background: cyan;
+
+    color: #001014;
+
+    box-shadow:
+        0 0 15px cyan,
+        0 0 40px cyan;
+
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   HUD
+========================= */
+
+.hud {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 15px;
+}
+
+.hud div {
+
+    padding: 12px;
+
+    border: 1px solid rgba(0,255,255,.4);
+
+    background: rgba(0,20,30,.7);
+
+    text-align: center;
+}
+
+.hud span {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #777;
+
+    margin-bottom: 5px;
+}
+
+.hud strong {
+    color: cyan;
+}
+
+
+/* =========================
+   PROGRESO
+========================= */
+
+.progreso-container {
+
+    width: 100%;
+
+    height: 5px;
+
+    background: #111;
+
+    margin-bottom: 20px;
+}
+
+#progreso {
+
+    height: 100%;
+
+    width: 20%;
+
+    background: cyan;
+
+    box-shadow:
+        0 0 15px cyan;
+
+    transition: .5s;
+}
+
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.game-container {
+
+    width: 100%;
+
+    flex: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        300px 1fr;
+
+    gap: 25px;
+
+    min-height: 0;
+}
+
+
+/* =========================
+   NEXUS
+========================= */
+
+.nexus {
+
+    border: 1px solid #00ffff;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,30,40,.9),
+            rgba(0,5,10,.95)
+        );
+
+    padding: 20px;
+
+    box-shadow:
+        0 0 30px rgba(0,255,255,.1);
+}
+
+.nexus-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.nexus-header small {
+
+    color: #777;
+
+    font-size: 9px;
+}
+
+.nexus-header h2 {
+
+    color: cyan;
+
+    letter-spacing: 4px;
+}
+
+
+/* OJO */
+
+.ojo {
+
+    width: 35px;
+    height: 35px;
+
+    border: 2px solid cyan;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px cyan;
+
+    position: relative;
+}
+
+.ojo::after {
+
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    background: cyan;
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    top: 11px;
+    left: 11px;
+
+    box-shadow:
+        0 0 15px cyan;
+}
+
+
+/* NEXUS SCREEN */
+
+.nexus-screen {
+
+    height: 180px;
+
+    border: 1px solid rgba(0,255,255,.3);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #010609;
+}
+
+.nexus-face {
+
+    font-size: 45px;
+
+    color: cyan;
+
+    text-shadow:
+        0 0 15px cyan;
+
+    animation:
+        nexusPulse 2s infinite;
+}
+
+@keyframes nexusPulse {
+
+    50% {
+        transform: scale(1.08);
+    }
+
+}
+
+
+/* ESCANEO */
+
+.scan {
+
+    position: absolute;
+
+    width: 100%;
+    height: 2px;
+
+    background: cyan;
+
+    opacity: .4;
+
+    box-shadow:
+        0 0 15px cyan;
+
+    animation:
+        scan 2s linear infinite;
+}
+
+@keyframes scan {
+
+    from {
+        top: 0;
+    }
+
+    to {
+        top: 100%;
+    }
+
+}
+
+
+/* DIALOGO */
+
+.dialogo {
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: rgba(0,255,255,.05);
+
+    border-left: 3px solid cyan;
+
+    line-height: 1.5;
+
+    color: #ddd;
+}
+
+
+/* =========================
+   MISIÓN
+========================= */
+
+.mision {
+
+    border: 1px solid rgba(0,255,255,.3);
+
+    background:
+        rgba(0,10,18,.85);
+
+    padding: 30px;
+
+    overflow-y: auto;
+}
+
+.mission-header span {
+
+    color: cyan;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+}
+
+.mission-header h1 {
+
+    font-size: clamp(25px, 4vw, 45px);
+
+    margin: 10px 0 30px;
+
+    text-shadow:
+        0 0 15px cyan;
+}
+
+
+/* =========================
+   MISIÓN BOX
+========================= */
+
+.mission-box {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    padding: 30px;
+
+    background:
+        rgba(255,255,255,.02);
+}
+
+#pregunta {
+
+    font-size: 20px;
+
+    line-height: 1.6;
+
+    margin-bottom: 30px;
+}
+
+
+/* OPCIONES */
+
+.opciones {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+.opcion {
+
+    padding: 20px;
+
+    background: transparent;
+
+    border: 1px solid #255;
+
+    color: white;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition: .3s;
+}
+
+.opcion:hover {
+
+    border-color: cyan;
+
+    color: cyan;
+
+    background:
+        rgba(0,255,255,.08);
+
+    transform: translateX(5px);
+}
+
+
+/* =========================
+   ALERTAS
+========================= */
+
+.alerta {
+
+    min-height: 30px;
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #ff4444;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 15px;
+
+    color: #555;
+
+    font-size: 11px;
+}
+
+#btnSonido {
+
+    background: transparent;
+
+    color: #777;
+
+    border: 1px solid #333;
+
+    padding: 7px 12px;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   RESULTADOS
+========================= */
+
+.resultado {
+
+    text-align: center;
+}
+
+.resultado-box {
+
+    width: min(600px, 90vw);
+
+    padding: 50px;
+
+    border: 1px solid cyan;
+
+    background:
+        rgba(0,20,30,.9);
+
+    box-shadow:
+        0 0 50px rgba(0,255,255,.15);
+}
+
+.resultado-box h1 {
+
+    font-size: 40px;
+
+    color: cyan;
+
+    margin: 20px 0;
+}
+
+.resultado-box h2 {
+
+    font-size: 30px;
+
+    margin: 20px 0;
+
+    color: white;
+}
+
+.victoria-icon,
+.derrota-icon {
+
+    font-size: 70px;
+}
+
+.victoria-icon {
+    color: #00ffcc;
+}
+
+.derrota-icon {
+    color: #ff3030;
+}
+
+.derrota-box {
+    border-color: #ff3030;
+}
+
+.derrota-box h1 {
+    color: #ff3030;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    .pantalla {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    .hud {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .game-container {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .nexus {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 15px;
+
+    }
+
+    .nexus-header {
+        grid-column: 1 / -1;
+    }
+
+    .dialogo {
+        margin-top: 0;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .pantalla {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 45px;
+        letter-spacing: 4px;
+    }
+
+    .hud {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .nexus {
+
+        display: block;
+
+    }
+
+    .nexus-screen {
+        height: 130px;
+    }
+
+    .opciones {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .mission-box {
+        padding: 20px;
+    }
+
+    #pregunta {
+        font-size: 16px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}

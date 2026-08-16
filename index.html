@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CYBER ESCAPE - NEXUS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FONDO ANIMADO -->
+    <div class="matrix"></div>
+
+    <!-- ================= INICIO ================= -->
+    <section id="inicio" class="pantalla activa">
+
+        <div class="logo">
+            <span>CYBER</span>
+            <strong>ESCAPE</strong>
+        </div>
+
+        <p class="subtitulo">THE LAST SERVER</p>
+
+        <div class="linea"></div>
+
+        <div class="terminal">
+
+            <p>> SISTEMA INICIADO...</p>
+            <p>> CONEXIÓN CON SERVIDOR: ESTABLECIDA</p>
+            <p>> PROTOCOLO DE SEGURIDAD: ACTIVO</p>
+            <p class="danger">> ⚠ NEXUS HA TOMADO EL CONTROL</p>
+
+        </div>
+
+        <div class="historia">
+            <p>
+                El servidor central ha sido tomado por una inteligencia
+                artificial llamada <b>NEXUS</b>.
+            </p>
+
+            <p>
+                Tu misión es recuperar el sistema antes de que
+                NEXUS active el protocolo definitivo.
+            </p>
+        </div>
+
+        <input
+            type="text"
+            id="nombreJugador"
+            placeholder="INGRESA TU NOMBRE"
+            maxlength="15"
+        >
+
+        <button id="btnInicio" class="btn-neon">
+            INICIAR MISIÓN
+        </button>
+
+    </section>
+
+
+    <!-- ================= JUEGO ================= -->
+    <section id="juego" class="pantalla">
+
+        <!-- HUD -->
+        <header class="hud">
+
+            <div>
+                <span>OPERADOR</span>
+                <strong id="hudNombre">---</strong>
+            </div>
+
+            <div>
+                <span>NIVEL</span>
+                <strong id="nivel">1</strong>
+            </div>
+
+            <div>
+                <span>PUNTOS</span>
+                <strong id="puntos">0</strong>
+            </div>
+
+            <div>
+                <span>TIEMPO</span>
+                <strong id="tiempo">300</strong>
+            </div>
+
+        </header>
+
+
+        <!-- BARRA DE PROGRESO -->
+        <div class="progreso-container">
+            <div id="progreso"></div>
+        </div>
+
+
+        <!-- ÁREA PRINCIPAL -->
+        <main class="game-container">
+
+            <!-- NEXUS -->
+            <aside class="nexus">
+
+                <div class="nexus-header">
+                    <div class="ojo"></div>
+
+                    <div>
+                        <small>INTELIGENCIA ARTIFICIAL</small>
+                        <h2>NEXUS</h2>
+                    </div>
+                </div>
+
+                <div class="nexus-screen">
+                    <div class="scan"></div>
+
+                    <div class="nexus-face">
+                        ◉_◉
+                    </div>
+                </div>
+
+                <div class="dialogo">
+                    <p id="mensajeNexus">
+                        Bienvenido, operador...
+                    </p>
+                </div>
+
+            </aside>
+
+
+            <!-- MISIÓN -->
+            <section class="mision">
+
+                <div class="mission-header">
+                    <span id="categoria">SISTEMA</span>
+                    <h1 id="tituloMision">
+                        INFILTRACIÓN
+                    </h1>
+                </div>
+
+                <div class="mission-box">
+
+                    <p id="pregunta">
+                        Cargando misión...
+                    </p>
+
+                    <div id="opciones" class="opciones"></div>
+
+                </div>
+
+                <div id="alerta" class="alerta"></div>
+
+            </section>
+
+        </main>
+
+
+        <!-- PIE -->
+        <footer class="footer">
+
+            <span>
+                CYBER ESCAPE // SERVER 01
+            </span>
+
+            <button id="btnSonido">
+                🔊 SONIDO
+            </button>
+
+        </footer>
+
+    </section>
+
+
+    <!-- ================= VICTORIA ================= -->
+
+    <section id="victoria" class="pantalla resultado">
+
+        <div class="resultado-box">
+
+            <div class="victoria-icon">
+                ✓
+            </div>
+
+            <h1>ACCESS GRANTED</h1>
+
+            <p>
+                HAS RECUPERADO EL SERVIDOR
+            </p>
+
+            <h2 id="puntosFinales">
+                0 PUNTOS
+            </h2>
+
+            <p id="mensajeFinal">
+                NEXUS ha sido derrotada.
+            </p>
+
+            <button onclick="location.reload()" class="btn-neon">
+                JUGAR DE NUEVO
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DERROTA ================= -->
+
+    <section id="derrota" class="pantalla resultado">
+
+        <div class="resultado-box derrota-box">
+
+            <div class="derrota-icon">
+                ✕
+            </div>
+
+            <h1>SYSTEM LOCKED</h1>
+
+            <p>
+                NEXUS HA TOMADO EL CONTROL
+            </p>
+
+            <h2 id="puntosDerrota">
+                0 PUNTOS
+            </h2>
+
+            <p>
+                El servidor permanece bloqueado.
+            </p>
+
+            <button onclick="location.reload()" class="btn-neon">
+                INTENTAR DE NUEVO
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
